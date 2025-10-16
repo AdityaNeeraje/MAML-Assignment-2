@@ -1,0 +1,24 @@
+\section{Question 3}
+\subsection{Part a}
+Without loss of generality, assume $\mu_1>\mu_2$.\\
+Let the empirical means of arms 1 and 2 after $\frac{T}{2}$ iterations each be $\hat{\mu_1}$ and $\hat{\mu_2}$ respectively. $\hat{\mu_1}-\hat{\mu_2}$ is \textbf{bounded between -1 and 1 (and hence $a_i$ and $b_i$ in Hoeffding's inequality are -1 and 1 respectively)}, and has mean $\mu_1-\mu_2$. We want to bound the probability that $\hat{\mu_1}-\hat{\mu_2}\le 0$. Using Hoeffding's inequality (see \cite{hoeffding_inequality}), $P(\frac{T}{2}(\hat{\mu_1}-\hat{\mu_2})-\frac{T}{2}(\mu_1-\mu_2)\le -\frac{T}{2}(\mu_1-\mu_2))\le P(\mid \frac{T}{2}(\hat{\mu_1}-\hat{\mu_2})-\frac{T}{2}(\mu_1-\mu_2)\mid\ge \frac{T}{2}\mid(\mu_1-\mu_2)\mid) \le 2\exp{(-\frac{2\frac{T^2}{4}(\mu_1-\mu_2)^2}{\frac{T}{2}4})}=2\exp{(-\frac{T\Delta^2}{4})}$. Taking the negation of this case, $1-2\exp{(-\frac{T\Delta^2}{4})}$ is less than the probability that the empirical mean of arm 1 is greater than that of arm 2 after $\frac{T}{2}$ iterations.\\
+Thus, the probability of choosing the correct arm is at least $1-2\exp{(-\frac{T\Delta^2}{4})}$.
+\subsection{Part b}
+The total reward is $(\mu_1 + \mu_2)\frac{T}{2}$, and the optimal reward is $\mu_1 T$. Thus, the regret is $\mu_1 T - (\mu_1 + \mu_2)\frac{T}{2} = \frac{\Delta T}{2}$.\\
+Using the analysis in part 1, the probability of getting the wrong arm after $\frac{T_0}{2}$ pulls of each arm is at most $2\exp{(-\frac{T_0\Delta^2}{4})}$. Thus, the expected regret is $\frac{T_0 \Delta}{2} + 2\Delta\exp{(-\frac{T_0\Delta^2}{4})}(T-T_0)$\\
+We want to show that 
+\[
+R_{\text{ALG2}}(T) \le C \, T^{\frac{2}{3}} \log^{\frac{1}{3}} T
+\] 
+for some constant $C$ and for all $T$ greater than some sufficiently large $T'$. 
+Note that
+\[
+\frac{T_0 \Delta}{2} - 2 \Delta \exp\Big(-\frac{T_0 \Delta^2}{4}\Big) T_0 \le 2 T_0 = 2 T^{\frac{2}{3}} \log^{\frac{1}{3}} T.
+\]
+Thus, we can ignore the term $\frac{T_0 \Delta}{2} - 2 \Delta \exp\Big(-\frac{T_0 \Delta^2}{4}\Big)$ 
+in our remaining analysis, and we would simply have to increment $C$ by $2$ to account for this.\\
+We want to show, now, that $2\Delta\exp{(-\frac{T_0\Delta^2}{4})}T\le C T^{\frac{2}{3}}\log^{\frac{1}{3}}T$. Taking log on both sides and incorporating the $\log{2}$ term into the constant and rearranging a bit, we want to show that $\frac{\log{T}}{3} - \frac{1}{3}\log{\log{T}} + \log(\Delta) - \frac{T^{\frac{2}{3}}\log^{\frac{1}{3}}T\Delta^2}{4} \le \log C$. We can write $\Delta=T^{-\frac{1}{3}}\delta$, where $\delta$ ranges from $0$ to $T^{\frac{1}{3}}$.\\
+Our goal then becomes to upper bound $- \frac{1}{3}\log{\log{T}} + \log(\delta) - \frac{\delta^2\log^{\frac{1}{3}}T}{4}$ by a constant for sufficiently large $T$.\\
+This is an expression in $\delta$ is maximized globally when $\frac{1}{\delta}-\frac{\delta \log^{\frac{1}{3}}T}{2}=0$, or $\delta=\sqrt{\frac{2}{\log^{\frac{1}{3}}T}}$. At this value, the expression evaluates to $-\frac{1}{3}\log{\log{T}} + \frac{1}{2}\log{2} - \frac{1}{6}\log{\log T} - \frac{1}{2}$. This is upper bounded by a constant $\frac{1}{2}\log 2$, thus we have achieved our goal.\\
+Factoring back the constants which we ignored earlier, we have $C=2\sqrt{2}+2$, which we can indeed verify works for all $T\ge e$. $T\ge e$ is required for our usage of $\log\log T$ to not yield negative values.
+% Rearranging, we want to show that $\log{2} + \log{\Delta} + \log{T} - \log{C} - \frac{2}{3}\log{T} - \frac{1}{3}\log{\log{T}}\le \frac{T_0\Delta^2}{4}$.\\

@@ -1,0 +1,47 @@
+\section{Question 1}
+\subsection{Part a}
+For this, we will use the Hessian-based definitions of strong convexity and smoothness. 
+\[\nabla f(x) = Ax - b\]
+\[\Hessian f(x) = A\]
+The eigenvalues of A are such that $(4-\lambda)*(3-\lambda)=1$, and are hence $\frac{7\pm \sqrt{49-44}}{2}$. Since $7-\sqrt{5}\ge 0$,
+$\frac{7 - \sqrt{49-44}}{2} \le A \le \frac{7+ \sqrt{49-44}}{2} I$, hence f is M-smooth and f is m-strongly convex, where m=$\frac{7 - \sqrt{49-44}}{2}$, M=$\frac{7 + \sqrt{49-44}}{2}$.\\
+
+For normal gradient it has already been analyzed in class why setting $\alpha=\frac{1}{M}$ is a good heuristic for gradient descent. From the analysis done in class, we know $f(x^k)-f(x^*)\le \left(1-\frac{m}{M}\right)^k (f(x^0)-f(x^*))$\\
+In addition, in this setting, the contractive property for when $\alpha=\frac{2}{M+m}$, discussed in Assignment 1, means that that value of $\alpha$ is also a good heuristic.\\
+We know, when $\alpha=\frac{2}{M+m}$, $\lvert\lvert x^k - x^*\lvert\lvert\le \lvert\lvert x^{0}-x^* \lvert\lvert \left(\frac{M-m}{M+m}\right)^k$. Thus, 
+\begin{align*}
+    f(x^k)-f(x^*)&= (x_k - x^*)^T A(x_k - x^*)&& \text{Substitute $Ax^*=b$}\\
+    &\le M\lvert\lvert x^k - x^*\lvert\lvert^2 && \text{max eigenvalue of $A$ is $M$}\\
+    &\le M\lvert\lvert x^{0}-x^* \lvert\lvert^2 \left(\frac{M-m}{M+m}\right)^{2k}\\
+    &\le \frac{M}{m} (f(x^0)-f(x^*)) \left(\frac{M-m}{M+m}\right)^{2k}&& \text{min eigenvalue of $A$ is $m$}
+\end{align*}
+\subsection{Part b}
+For Nesterov's accelerated gradient descent, I started with the analysis from \cite{chen2023acceleratedGD}. In algorithm 1, they suggest setting $\alpha=\frac{1}{M}, \beta=\frac{1-\sqrt{\frac{m}{M}}}{1+\sqrt{\frac{m}{M}}}$. Under these hyperparameters, they prove $f(x^k)-f(x^*)\le \left(1-\sqrt{\frac{m}{M}}\right)^k \frac{(M+m)\lvert\lvert x^0-x^*\rvert\rvert^2}{2}$. However, my empirical value of the slope of log(error) was significantly lower than what this would imply. So, computing the update matrix\\
+\begin{align*}
+\begin{bmatrix} x^{k+1}-x^* \\ x^k-x^* \end{bmatrix} 
+&= \begin{bmatrix} (1+\beta)(I - \alpha A) & -\beta(I - \alpha A) \\[1mm] I & 0 \end{bmatrix} \begin{bmatrix} x^k-x^* \\ x^{k-1}-x^* \end{bmatrix}
+\end{align*}
+% Let $\rho$ be the norm of the maximum eigenvalue of the update matrix. Then $2\lvert \lvert x_{k+1}-x^*\rvert\rvert^2 \le \lvert \lvert x_{k+1}-x^*\rvert\rvert^2 + \lvert \lvert x_{k}-x^*\rvert\rvert^2 \le \rho^2(\lvert \lvert x_k-x^*\rvert\rvert^2 + \lvert \lvert x_{k-1}-x^*\rvert\rvert^2) \le \rho^{2k} (\lvert \lvert x_1-x^*\rvert\rvert^2 + \lvert \lvert x_{0}-x^*\rvert\rvert^2)$. Note that the first claim above assumes $\lvert \lvert x_{k+1}-x^*\rvert\rvert^2 \le \lvert \lvert x_{k}-x^*\rvert\rvert^2$. This \\
+Since $A$ is symmetric, it admits an eigen-decomposition
+\[
+A = Q \Lambda Q^\top, \qquad \Lambda = \mathrm{diag}(\lambda_1, \dots, \lambda_n), \quad Q^\top Q = I.
+\]
+Define $z_k := Q^\top (x^k-x^*)$. Then, using $Q^\top Q = I$,
+\[
+z_{k+1} = (1+\beta)(I - \alpha \Lambda) z_k - \beta (I - \alpha \Lambda) z_{k-1}.
+\]
+Let $z_k = (z_k^{(1)}, \dots, z_k^{(n)})^\top$. The $i$-th component satisfies
+\[
+z_{k+1}^{(i)} = (1+\beta)(1 - \alpha \lambda_i) z_k^{(i)} - \beta (1 - \alpha \lambda_i) z_{k-1}^{(i)}.
+\]
+Thus, if we say $z_{k+1}^{(i)}=\lambda z_{k}^{(i)} = \lambda^2 z_{k-1}^{(i)}$, we observe that a vector of zeros with a $\lambda$ in the $i\textsuperscript{th}$ position and a 1 in the $i\textsuperscript{th}$ position is an eigenvector of the update matrix with eigenvalue $\lambda$, where $\lambda$ satisfies $\lambda^2-(1+\beta)(1-\alpha\lambda_i)\lambda+\beta(1-\alpha\lambda_i)=0$. When $\lambda_i=M$, we get $\lambda^2=0$ as the constraint, implying a norm of 0. When $\lambda_i=m$, substituting $\sqrt{\frac{m}{M}}=\gamma$ allows us to simplify the determinant and get $\lambda=1-\gamma$. Since this is the only eigenvalue that is not 0, the rate of convergence is $\rho=1-\sqrt{\frac{m}{M}}$, with $z_k^{(1)}=(C_1+C_1k)\rho^k$ for some constants $C_1, C_2$, whereas $z_k^{(2)}=0$ for larger k, assuming $\lambda_2=M$ and $\lambda_1=m$. This sort of behaviour looks consistent with our experimental results, and implies a convergence rate $f(x^k)-f(x^*)=\frac{1}{2}m(C_1+C_2 k)^2\rho^{2k}$.
+% Fixing $\beta$ and $\alpha=\frac{1}{M}$, the max norm of the eigenvalue is when $1-\alpha\lambda_i$ is maximized, i.e. when $\lambda_i=m$. 
+% Thus, the rate of convergence is $\rho=\left\lvert\frac{(1+\beta)(1-\alpha m) + \sqrt{(1+\beta)^2(1-\alpha m)^2 - 4\beta(1-\alpha m)}}{2}\right\rvert$.\\
+\subsection{Part c}
+Comparing the rates of convergence, for GD with $\alpha=\frac{1}{M}$, rate=$\frac{M-m}{M}=0.28181$, for GD with $\alpha=\frac{2}{M+m}$, rate=$\left(\frac{M-m}{M+m}\right)^2=0.1020$, for AGD, rate=$\left(1-\sqrt{\frac{m}{M}}\right)^2=0.079417$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{gradient_descent.png}
+    \caption{}
+    \label{fig:q1}
+\end{figure}

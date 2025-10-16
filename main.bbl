@@ -1,0 +1,79 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{chen2023acceleratedGD}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=dea59012989c996b08a63f2ecbb689e2}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Yudong},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{dea59012989c996b08a63f2ecbb689e2}
+      \strng{fullhash}{dea59012989c996b08a63f2ecbb689e2}
+      \strng{bibnamehash}{dea59012989c996b08a63f2ecbb689e2}
+      \strng{authorbibnamehash}{dea59012989c996b08a63f2ecbb689e2}
+      \strng{authornamehash}{dea59012989c996b08a63f2ecbb689e2}
+      \strng{authorfullhash}{dea59012989c996b08a63f2ecbb689e2}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://pages.cs.wisc.edu/~yudongchen/cs726_sp23/Lecture_9_10_accelerated_GD.pdf}}
+      \field{note}{University of Wisconsin-Madison, CS 726: Nonlinear Optimization I, Spring 2023}
+      \field{title}{Lecture 9--10: Accelerated Gradient Descent}
+      \field{year}{2023}
+    \endentry
+    \entry{hoeffding_inequality}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9c677286866aad38f8e9b660f5411814}{%
+           family={Wikipedia},
+           familyi={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{9c677286866aad38f8e9b660f5411814}
+      \strng{fullhash}{9c677286866aad38f8e9b660f5411814}
+      \strng{bibnamehash}{9c677286866aad38f8e9b660f5411814}
+      \strng{authorbibnamehash}{9c677286866aad38f8e9b660f5411814}
+      \strng{authornamehash}{9c677286866aad38f8e9b660f5411814}
+      \strng{authorfullhash}{9c677286866aad38f8e9b660f5411814}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Accessed: 2025-10-16}
+      \field{title}{Hoeffding's inequality}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://en.wikipedia.org/wiki/Hoeffding%27s_inequality
+      \endverb
+      \verb{url}
+      \verb https://en.wikipedia.org/wiki/Hoeffding%27s_inequality
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

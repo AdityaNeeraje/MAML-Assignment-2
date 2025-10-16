@@ -1,0 +1,11 @@
+\section{Question 2}
+\subsection{Part a}
+\begin{align*}
+    \nabla f(x) &= \frac{1}{2m}\sum_{i=1}^m 2  A_i (A_i^T x - b_i)\\
+    \Hessian f(x) &= \frac{1}{2m}\sum_{i=1}^m 2 A_i A_i^T \\
+\end{align*}
+
+It is easy to see that the Hessian is Positive Definite if the $A_i$ are linearly independent, since for any $v\ne 0$, $v^T \Hessian f(x) v =\frac{1}{m} \sum_{i=1}^m \lvert\lvert A_i^T v\rvert\rvert$ can only be 0 if $A_i^T v=0$ for all i, which is impossible if the $A_i$ are linearly independent (which is implied by the assumption we make that $Ax=b$ has a unique solution, since if A were not full rank, adding any non-zero vector from the nullspace of A to a solution $x^*$ would yield another solution).\\
+More formally, note that the eigenvalues of the Hessian are bounded by $\frac{\lambda_{\text{max}}^2}{m}$ above and $\frac{\lambda_{\text{min}}^2}{m}$ below, where $\lambda_{\text{max}}$ and $\lambda_{\text{min}}$ are the eigenvalues of A with \textbf{maximum and minimum absolute value respectively}. This is because, for any v, $v^T \Hessian f(x) v = \frac{1}{m} \sum_{i=1}^m \lvert\lvert A_i^T v\rvert\rvert^2 = \frac{1}{m} \lvert\lvert ((A_1^T v), (A_2^T v)\cdots (A_m^T v))\rvert\rvert^2 = \frac{1}{m}\lvert\lvert Av\rvert\rvert^2$. Since, for $\lvert\lvert v\rvert\rvert=1$, $\lambda_{\text{min}}\le \lvert\lvert Av\rvert\rvert \le \lambda_{\text{max}}$, the bounds on the eigenvalues of the Hessian follow. \textbf{Note that we are taking max and min over the absolute values of $\lambda$}.\\
+If $\lambda_{\text{min}}=0$, then $A$ would be invertible, which we already analyzed cannot be the case, so $\lambda_{\text{min}}>0$. Thus, the Hessian is PD, and hence f is strongly convex (min eigenvalue of its Hessian is positive and bounded) and smooth (max eigenvalue of its Hessian is bounded), with smoothness parameter $M=\frac{\lambda_{\text{max}}^2}{m}$ and strong convexity parameter $m=\frac{\lambda_{\text{min}}^2}{m}$.
+\subsection{Part b}
