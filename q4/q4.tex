@@ -1,8 +1,51 @@
+\usepackage{subcaption}
+
 \section{Question 4}
 The below image is with N=100, a horizon of $10^7$.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{./q4/ucb_regret_n_100_1e7.png}
-    \caption{}
-    \label{fig:q4}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_100_1e7.png}
+        \caption{N=100, horizon=$10^7$}
+        \label{fig:q4}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_100_1e6.png}
+        \caption{N=100, horizon=$10^6$}
+        \label{fig:q4_1e6}
+    \end{subfigure}
+    
+    \vspace{0.5cm}
+    
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_10_1e5.png}
+        \caption{N=10, horizon=$10^5$}
+        \label{fig:q4_n_10_1e5}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_10_1e6.png}
+        \caption{N=10, horizon=$10^6$}
+        \label{fig:q4_n_10_1e6}
+    \end{subfigure}
+    
+    \vspace{0.5cm}
+    
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_1000_1e7.png}
+        \caption{N=1000, horizon=$10^7$}
+        \label{fig:q4_n_1000}
+    \end{subfigure}
+    
+    \caption{UCB regret for various configurations}
+    \label{fig:q4_all}
 \end{figure}
+
+For comparison, with the same value of N, a horizon of $10^6$ yields easier to see logarithmic curves. The regret of $\epsilon$-greedy for a particular epsilon, n is $\epsilon * \text{mean}* T$. Here, mean is $\frac{n-1}{2*n}$ and max\_reward is $\frac{n-1}{n}$. Thus, the regret is $\epsilon * \frac{n-1}{2*n} T$. This can be seen in the slope of the graphs as well.

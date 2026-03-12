@@ -1,7 +1,7 @@
 import numpy as np
 from  matplotlib import pyplot as plt
 
-n=100
+n=1000
 mu_values=np.linspace(0, 1-1/n, n)
 mean_mu=np.mean(mu_values)
 print(mu_values)
@@ -52,17 +52,17 @@ max_reward=np.max(mu_values)
 ucb_rewards=np.array(upper_confidence_bound(n, horizon))
 optimal_rewards=np.array([return_value(np.argmax(mu_values)) for _ in range(horizon)])
 cum_regret=np.cumsum(optimal_rewards-ucb_rewards)
-# epsilon_rewards1=np.array(epsilon_greedy(n, horizon, epsilon=0.1))
-epsilon_rewards1=np.ones(horizon)*mean_mu*0.1+max_reward*0.9
+epsilon_rewards1=np.array(epsilon_greedy(n, horizon, epsilon=0.1))
+# epsilon_rewards1=np.ones(horizon)*mean_mu*0.1+max_reward*0.9
 cum_regret1=np.cumsum(optimal_rewards-epsilon_rewards1)
-# epsilon_rewards2=np.array(epsilon_greedy(n, horizon, epsilon=0.01))
-epsilon_rewards2=np.ones(horizon)*mean_mu*0.01+max_reward*0.99
+epsilon_rewards2=np.array(epsilon_greedy(n, horizon, epsilon=0.05))
+# epsilon_rewards2=np.ones(horizon)*mean_mu*0.01+max_reward*0.99
 cum_regret2=np.cumsum(optimal_rewards-epsilon_rewards2)
 time_array=np.log(np.arange(1, horizon+1))*sum([2/(max_reward-mu) for mu in mu_values if mu<max_reward])
 plt.plot(cum_regret1, label="Epsilon-Greedy (epsilon=0.1)")
-plt.plot(cum_regret2, label="Epsilon-Greedy (epsilon=0.01)")
+plt.plot(cum_regret2, label="Epsilon-Greedy (epsilon=0.05)")
 plt.plot(cum_regret, label="UCB")
-plt.plot(time_array, label="Logarithmic Bound")
+# plt.plot(time_array, label="Logarithmic Bound")
 plt.legend()
 # plt.plot(cum_regret)
 plt.xlabel("Time")

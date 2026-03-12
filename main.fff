@@ -1,0 +1,85 @@
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{gradient_descent.png}
+    \caption{}
+    \label{fig:q1}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{randomized_kaczmarcz_777.png}
+        \caption{Seed 777}
+        \label{fig:kaczmarz_42}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{randomized_kaczmarcz_791.png}
+        \caption{Seed 791}
+        \label{fig:kaczmarz_777}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{randomized_kaczmarcz_799.png}
+        \caption{Seed 799}
+        \label{fig:kaczmarz_798}
+    \end{minipage}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{randomized_kaczmarcz_42.png}
+    \caption{Randomized Kaczmarz Residuals with seed 42}
+    \label{fig:kaczmarz_residuals_42}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_100_1e7.png}
+        \caption{N=100, horizon=$10^7$}
+        \label{fig:q4}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_100_1e6.png}
+        \caption{N=100, horizon=$10^6$}
+        \label{fig:q4_1e6}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_10_1e5.png}
+        \caption{N=10, horizon=$10^5$}
+        \label{fig:q4_n_10_1e5}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_10_1e6.png}
+        \caption{N=10, horizon=$10^6$}
+        \label{fig:q4_n_10_1e6}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./q4/ucb_regret_n_1000_1e7.png}
+        \caption{N=1000, horizon=$10^7$}
+        \label{fig:q4_n_1000}
+    \end{subfigure}
+
+    \caption{UCB regret for various configurations}
+    \label{fig:q4_all}
+\end{figure}

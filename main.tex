@@ -12,6 +12,15 @@
 \usepackage{bbm}
 \usepackage{tikz}
 \usepackage{derivative}
+\usepackage[nomarkers,nolists]{endfloat}
+\renewcommand{\efloatseparator}{\mbox{}}  % Remove page breaks between figures
+\setcounter{totalnumber}{10}              % Max floats per page
+\setcounter{topnumber}{10}                % Max floats at top
+\setcounter{bottomnumber}{10}             % Max floats at bottom
+\renewcommand{\topfraction}{1.0}          % Allow full page of floats
+\renewcommand{\bottomfraction}{1.0}
+\renewcommand{\textfraction}{0.0}         % Min text required on page
+\renewcommand{\floatpagefraction}{0.0}    % Min fraction for float page
 
 \geometry{left=1.25in}
 

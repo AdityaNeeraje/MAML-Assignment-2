@@ -9,3 +9,54 @@ It is easy to see that the Hessian is Positive Definite if the $A_i$ are linearl
 More formally, note that the eigenvalues of the Hessian are bounded by $\frac{\lambda_{\text{max}}^2}{m}$ above and $\frac{\lambda_{\text{min}}^2}{m}$ below, where $\lambda_{\text{max}}$ and $\lambda_{\text{min}}$ are the eigenvalues of A with \textbf{maximum and minimum absolute value respectively}. This is because, for any v, $v^T \Hessian f(x) v = \frac{1}{m} \sum_{i=1}^m \lvert\lvert A_i^T v\rvert\rvert^2 = \frac{1}{m} \lvert\lvert ((A_1^T v), (A_2^T v)\cdots (A_m^T v))\rvert\rvert^2 = \frac{1}{m}\lvert\lvert Av\rvert\rvert^2$. Since, for $\lvert\lvert v\rvert\rvert=1$, $\lambda_{\text{min}}\le \lvert\lvert Av\rvert\rvert \le \lambda_{\text{max}}$, the bounds on the eigenvalues of the Hessian follow. \textbf{Note that we are taking max and min over the absolute values of $\lambda$}.\\
 If $\lambda_{\text{min}}=0$, then $A$ would be invertible, which we already analyzed cannot be the case, so $\lambda_{\text{min}}>0$. Thus, the Hessian is PD, and hence f is strongly convex (min eigenvalue of its Hessian is positive and bounded) and smooth (max eigenvalue of its Hessian is bounded), with smoothness parameter $M=\frac{\lambda_{\text{max}}^2}{m}$ and strong convexity parameter $m=\frac{\lambda_{\text{min}}^2}{m}$.
 \subsection{Part b}
+The implementation is fairly standard and borrowed from \cite{KaczmarzMethodWikipedia}. I first set the L2 norm of each row to be 1, then scale each row by a uniform random number. I choose, at each iteration of randomized kaczmarz, a row with probability proportional to the square of its L2 norm (using a queue to store the indices of rows to be used in the next 100 iterations, and refilling it when empty). The stochastic gradient is (A[i].x - b)A[i], with a step size of $\frac{1}{\lvert\lvert A[i]\rvert\rvert_2^2}$.\\
+To check for correctness of this algorithm, I use the bound shown in \cite{StrohmerVershynin2007}. Using the scaled condition number $\kappa(A)=\lvert\lvert A\rvert\rvert_F^2/\lambda_{\text{min}}^2$, we have the bound: $\lvert\vert x_k - x^* \rvert\rvert^2 \le (1-1/\kappa(A))^k \lvert\lvert x_0 - x^* \rvert\rvert^2$. Enclosed below are plots showcasing the actual L2 norm between the predicted x, optimal x, and the predicted bound.
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.3\textwidth]{randomized_kaczmarcz_777.png}
+%     \caption{Randomized Kaczmarz with seed 777}
+%     \label{fig:kaczmarz_42}
+% \end{figure}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.3\textwidth]{randomized_kaczmarcz_791.png}
+%     \caption{Randomized Kaczmarz with seed 791}      
+%     \label{fig:kaczmarz_777}
+% \end{figure}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.3\textwidth]{randomized_kaczmarcz_799.png}
+%     \caption{Randomized Kaczmarz with seed 799}      
+%     \label{fig:kaczmarz_798}
+% \end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{randomized_kaczmarcz_777.png}
+        \caption{Seed 777}
+        \label{fig:kaczmarz_42}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{randomized_kaczmarcz_791.png}
+        \caption{Seed 791}
+        \label{fig:kaczmarz_777}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{randomized_kaczmarcz_799.png}
+        \caption{Seed 799}
+        \label{fig:kaczmarz_798}
+    \end{minipage}
+\end{figure}
+
+I also enclose a plot of the error $\lvert\lvert A x_k - b \rvert\rvert^2$ vs iterations, for a random seed 42.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{randomized_kaczmarcz_42.png}
+    \caption{Randomized Kaczmarz Residuals with seed 42}
+    \label{fig:kaczmarz_residuals_42}
+\end{figure}

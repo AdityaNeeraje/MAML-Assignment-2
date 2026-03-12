@@ -45,6 +45,38 @@
       \field{title}{Lecture 9--10: Accelerated Gradient Descent}
       \field{year}{2023}
     \endentry
+    \entry{StrohmerVershynin2007}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=066719cf1b295bd807c52d49bf3238d4}{%
+           family={Strohmer},
+           familyi={S\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=711c5aa2fe76a4ff674a2c6e2c7a2d91}{%
+           family={Vershynin},
+           familyi={V\bibinitperiod},
+           given={Roman},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4b7f97db0e331cf3ce76bfb1696a7c83}
+      \strng{fullhash}{4b7f97db0e331cf3ce76bfb1696a7c83}
+      \strng{bibnamehash}{4b7f97db0e331cf3ce76bfb1696a7c83}
+      \strng{authorbibnamehash}{4b7f97db0e331cf3ce76bfb1696a7c83}
+      \strng{authornamehash}{4b7f97db0e331cf3ce76bfb1696a7c83}
+      \strng{authorfullhash}{4b7f97db0e331cf3ce76bfb1696a7c83}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:math/0702226}
+      \field{note}{Version v1, 8 Feb 2007, \url{https://arxiv.org/pdf/math/0702226}}
+      \field{title}{A randomized Kaczmarz algorithm with exponential convergence}
+      \field{year}{2007}
+    \endentry
     \entry{hoeffding_inequality}{online}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=9c677286866aad38f8e9b660f5411814}{%
@@ -57,8 +89,10 @@
       \strng{authorbibnamehash}{9c677286866aad38f8e9b660f5411814}
       \strng{authornamehash}{9c677286866aad38f8e9b660f5411814}
       \strng{authorfullhash}{9c677286866aad38f8e9b660f5411814}
+      \field{extraname}{1}
       \field{sortinit}{W}
       \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradate}{1}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
@@ -72,6 +106,31 @@
       \verb{url}
       \verb https://en.wikipedia.org/wiki/Hoeffding%27s_inequality
       \endverb
+    \endentry
+    \entry{KaczmarzMethodWikipedia}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9c677286866aad38f8e9b660f5411814}{%
+           family={Wikipedia},
+           familyi={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{9c677286866aad38f8e9b660f5411814}
+      \strng{fullhash}{9c677286866aad38f8e9b660f5411814}
+      \strng{bibnamehash}{9c677286866aad38f8e9b660f5411814}
+      \strng{authorbibnamehash}{9c677286866aad38f8e9b660f5411814}
+      \strng{authornamehash}{9c677286866aad38f8e9b660f5411814}
+      \strng{authorfullhash}{9c677286866aad38f8e9b660f5411814}
+      \field{extraname}{2}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://en.wikipedia.org/wiki/Kaczmarz_method}}
+      \field{note}{Accessed: 2025-10-27}
+      \field{title}{Kaczmarz method}
+      \field{year}{2025}
     \endentry
   \enddatalist
 \endrefsection
